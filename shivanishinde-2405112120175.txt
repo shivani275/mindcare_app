@@ -1,0 +1,83 @@
+1. WRITE A BASH/PYTHON SCRIPT THAT PERFORMS THE FOLLOWING:-
+
+#Bash script
+
+echo "Current Date and Time: $(date)"
+echo -e "\nListing all files (including hidden):"
+echo "Welcome, DevOps interns!"
+mkdir -p intern_logs
+echo -e "\nWelcome, DevOps Intern!"
+
+
+#Python Scripts
+
+import os
+import datetime
+import subprocess
+
+
+now = datetime.datetime.now()
+print("Current Date and Time:")
+print(now.strftime("%Y-%m-%d %H:%M:%S"))
+
+print("\nListing all files (including hidden):")
+subprocess.run(["ls", "-la"])
+
+os.makedirs("intern_logs", exist_ok=True)
+
+# Final message
+print("\nWelcome, devOps Intern!")
+
+
+2. You are given the date string: 2025-09-08 14:35:22
+1.	Identify the date format used in this string.
+2.	Convert it into the following format: 08-Sep-2025 02:35 PM
+👉 Expected answer:
+1.	YYYY-MM-DD HH:mm:ss
+2.	DD-MMM-YYYY hh:mm A
+
+Solution :-
+
+from datetime import datetime
+
+date_str = "2025-09-08 14:35:22"
+dt = datetime.strptime(date_str, "%Y-%m-%d %H:%M:%S")
+formatted_date = dt.strftime("%d-%b-%Y %I:%M %p")
+print(formatted_date)  # Output: 08-Sep-2025 02:35 PM
+
+3. Given the string:
+log = "2025-09-08|ERROR|Database connection failed|Retrying..."
+1.	Split the string by |.
+2.	Rebuild it into this format:
+[ERROR] 2025-09-08 : Database connection failed -> Retrying...
+
+
+Solution:-
+
+log = "2025-09-08|ERROR|Database connection failed|Retrying..."
+parts = log.split('|')
+formatted_log = f"[{parts[1]}] {parts[0]} : {parts[2]} -> {parts[3]}"
+print(formatted_log_data)
+
+4. String + Boolean Logic:
+You are given:
+users   = ["alice", "bob", "charlie", "david"]
+is_active = [True, False, True, False]
+is_admin  = [False, False, True, True]
+
+Tasks:
+Print all users who are active AND admin.
+Print all users who are active OR admin.
+
+Solution:-
+
+users = ["john", "alice", "conrad", "belly"]
+is_active = [True, False, True, False]
+is_admin  = [False, False, True, True]
+active_and_admin = [user for user, active, admin in zip(users, is_active, is_admin) if active and admin]
+print("Active AND Admin:", active_and_admin)
+active_or_admin = [user for user, active, admin in zip(users, is_active, is_admin) if active or admin]
+print("Active OR Admin:", active_or_admin)
+active_xor_admin = [user for user, active, admin in zip(users, is_active, is_admin) if 
+active xor admin]
+print(Active XOR Admin:", active_xor_admin)
