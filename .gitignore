@@ -1,1 +1,5 @@
+venv/
 mindcare_env/
+__pycache__/
+*.pyc
+.env
